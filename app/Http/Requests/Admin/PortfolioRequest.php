@@ -15,7 +15,7 @@ class PortfolioRequest extends FormRequest
             'title' => 'required|min:4',
             'project_url' => 'required',
             'cat_id' => 'required|exists:categories,id',
-            'image' => $this->isMethod('post') ? 'required|image|mimes:jpeg,png,jpg|max:2048'
+            'image' => $this->isMethod('post') ? 'nullable|image|mimes:jpeg,png,jpg|max:2048'
                     : 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ];
     }

@@ -30,14 +30,14 @@ class HomeController extends Controller
             'experience'
         )->where('id', 1)->first();
 
-        $experiences = Qualification::where('type', ['Work'])->orderBy('id', 'desc')->take(3)->get();
-        $educations = Qualification::where('type', ['Education'])->orderBy('id', 'desc')->take(3)->get();
+        $experiences = Qualification::where('type', ['Work'])->orderBy('id', 'asc')->get();
+        $educations = Qualification::where('type', ['Education'])->orderBy('id', 'asc')->get();
 
-        $skills = Skill::orderBy('id', 'desc')->take(6)->get();
+        $skills = Skill::orderBy('id', 'asc')->get()->groupBy('color');
         $services = Service::take(6)->get();
         $categories = Category::all();
-        $reviewers = Review::orderBy('id', 'desc')->take(5)->get();
-        $portfolios = Portfolio::with('category')->orderBy('id', 'desc')->take(6)->get();
+        $reviewers = Review::orderBy('id', 'desc')->get();
+        $portfolios = Portfolio::with('category')->orderBy('id', 'desc')->take(8)->get();
         $setting = Setting::first();
 
         return view('home', compact(

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('cat_id')->constrained('categories')->onDelete('cascade');
             $table->string('title');
-            $table->string('image');
-            $table->string('project_url');
+            $table->string('image')->nullable();
+            $table->string('project_url')->nullable();
             $table->timestamps();
         });
     }

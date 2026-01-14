@@ -17,14 +17,14 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'dave@dave.com'],
             [
-                'name' => 'Admin User',
+                'name' => 'Krayven Bauzon',
                 'password' => Hash::make('aa123123!'),
-                'phone' => '1234567890',
-                'address' => '123 Admin Street',
+                'phone' => '+639554003607',
+                'address' => 'Angeles City, Philippines',
                 'job' => 'Administrator',
-                'birth_day' => '1990-01-01',
-                'degree' => 'Master',
-                'experience' => '10 years',
+                'birth_day' => '1996-07-16',
+                'degree' => 'Bachelor',
+                'experience' => '7',
                 'profile_pic' => null,
                 'is_admin' => true,
             ]

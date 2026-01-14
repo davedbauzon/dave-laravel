@@ -43,9 +43,11 @@ class PortfolioController extends Controller
     {
         $validated = $request->validated();
 
-        if ($request->hasfile('image')) {
-            $get_file = $request->file('image')->store('images/portfolios', 'public');
-            $validated['image'] = $get_file;
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('images/portfolios', 'public');
+            $validated['image'] = $path;
+        } else {
+            $validated['image'] = null;
         }
 
         Portfolio::create($validated);
@@ -78,10 +80,15 @@ class PortfolioController extends Controller
     {
         $validated = $request->validated();
 
-        if ($request->hasfile('image')) {
-            Storage::delete($portfolio->image);
-            $get_file = $request->file('image')->store('images/portfolios', 'public');
-            $validated['image'] = $get_file;
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if (!empty($portfolio->image) && Storage::disk('public')->exists($portfolio->image)) {
+                Storage::disk('public')->delete($portfolio->image);
+            }
+
+            // Store new image
+            $path = $request->file('image')->store('images/portfolios', 'public');
+            $validated['image'] = $path;
         }
 
         $portfolio->update($validated);
@@ -97,8 +104,8 @@ class PortfolioController extends Controller
      */
     public function destroy(Portfolio $portfolio)
     {
-        if ($portfolio->image != null) {
-            Storage::delete($portfolio->image);
+        if (!empty($portfolio->image) && Storage::disk('public')->exists($portfolio->image)) {
+            Storage::disk('public')->delete($portfolio->image);
         }
         $portfolio->delete();
         return back()->with('message', 'Portfolio Deleted');

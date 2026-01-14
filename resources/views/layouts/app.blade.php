@@ -5,7 +5,7 @@
     <title>{{ config('app.name', 'Dave Portfolio') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ asset('img/favicon.png') }}">
+    <link rel="icon" href="{{ asset('img/kdb-favicon.png') }}">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -20,29 +20,36 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm px-lg-5 py-3">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="{{ url('/') }}">
-                <span class="text-primary">Dave</span>Folio
+                <img 
+                    src="{{ asset('img/kdb-logo-v1.png') }}" 
+                    alt="KDB Logo" 
+                    height="40"
+                    class="d-inline-block align-text-middle"
+                >
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
+            @if(request()->is('/'))
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#qualification">Qualification</a></li>
                     <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#service">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resume">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#testimonial">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
 
-                <a href="#contact" class="btn btn-outline-primary d-none d-lg-block">
+                <a href="#contact" class="btn btn-primary d-none d-lg-block">
                     Hire Me
                 </a>
             </div>
+            @endif
         </div>
     </nav>
 </header>

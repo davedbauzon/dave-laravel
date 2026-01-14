@@ -18,6 +18,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             SettingSeeder::class,
+            SkillSeeder::class,
+            ReviewSeeder::class,
+            QualificationSeeder::class,
+            ServiceSeeder::class,
+            CategorySeeder::class,
+            PortfolioSeeder::class,
         ]);
     }
 }

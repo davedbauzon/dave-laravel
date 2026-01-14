@@ -12,16 +12,16 @@ class ContactController extends Controller
     public function submit(ContactRequest $request)
     {
         $validated = $request->validated();
-        
-        $contact_email = Setting::select('contact_mail')->first()->value('contact_mail');
 
-        // Mail::to($contact_email)->send(new ContactMail(
-        //     $validated['name'],
-        //     $validated['email'],
-        //     $validated['subject_mail'],
-        //     $validated['content']
-        // ));
+        $contact_email = Setting::select('contact_mail')->first()->contact_mail ?? 'davedbauzon@gmail.com';
 
-        return to_route('home')->with('message', 'Message sent sucessfully !');
+        Mail::to($contact_email)->send(new ContactMail(
+            $validated['name'],
+            $validated['email'],
+            $validated['subject'],
+            $validated['message']
+        ));
+
+        return to_route('home')->with('message', 'Message sent successfully!');
     }
 }

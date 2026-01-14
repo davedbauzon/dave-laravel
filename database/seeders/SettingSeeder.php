@@ -13,15 +13,19 @@ class SettingSeeder extends Seeder
      */
     public function run(): void
     {
-        Setting::create([
-            'about_title' => 'Software Engineer',
-            'about_description' => 'Lorem ipsum dolor sit, amet consectetur adipisicing elit.',
-            'fb_url' => 'https://www.facebook.com/dave.d.bauzon/',
-            'github_url' => 'https://github.com/davedbauzon',
-            'linkedin_url' => 'https://www.linkedin.com/in/krayven-dave-bauzon-941135159/',
-            'freelance_url' => '#li',
-            'cv_url' => '#cv',
-            'video_url' => '#video',
-        ]);
+        Setting::updateOrCreate(
+            ['id' => 1],
+            [
+                'about_title' => 'Full Stack Developer',
+                'about_description' => 'I build clean, scalable web applications that combine thoughtful design with reliable, high-performance code. Turning ideas into impactful digital experiences is what I do best.',
+                'fb_url' => 'https://www.facebook.com/dave.d.bauzon/',
+                'github_url' => 'https://github.com/davedbauzon',
+                'linkedin_url' => 'https://www.linkedin.com/in/krayven-dave-bauzon-941135159/',
+                'freelance_url' => '#li',
+                'cv_url' => '#cv',
+                'video_url' => '#video',
+                'contact_mail' => 'davedbauzon@gmail.com',
+            ]
+        );
     }
 }

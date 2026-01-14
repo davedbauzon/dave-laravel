@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Foundation\Http\FormRequest;
+
 class ContactRequest extends FormRequest
 {
     /**
@@ -10,10 +12,10 @@ class ContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|min:4|max:255',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'subject_mail' => 'required|min:4|max:255',
-            'content' => 'required|min:4|max:1000',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string',
         ];
     }
 }

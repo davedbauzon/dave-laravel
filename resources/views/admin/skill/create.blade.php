@@ -20,10 +20,17 @@
         {{-- <p class="card-description"> Basic form elements </p> --}}
         <form class="forms-sample" method="POST" action="{{ route('admin.skill.store') }}">
           @csrf
-            <div class="form-group">
-            <label for="exampleInputName1">Color</label>
-            <br>
-            <input type="color" id="colorpicker" value="{{old('color')}}" name="color"></div>
+          <br>
+          <div class="form-group">
+            <label for="colorpicker">Skill Category</label>
+            <select name="color" id="colorpicker" class="form-control" required>
+                <option value="" disabled {{ old('color') ? '' : 'selected' }}>Select Category</option>
+                <option value="Frontend Development" {{ old('color') == 'Frontend Development' ? 'selected' : '' }}>Frontend Development</option>
+                <option value="Backend Development" {{ old('color') == 'Backend Development' ? 'selected' : '' }}>Backend Development</option>
+                <option value="Design & Tools" {{ old('color') == 'Design & Tools' ? 'selected' : '' }}>Design & Tools</option>
+                <option value="Cloud & DevOps" {{ old('color') == 'Cloud & DevOps' ? 'selected' : '' }}>Cloud & DevOps</option>
+            </select>
+          </div>
           <p class="card-description"> Skill / Percent </p>
           <div class="row">
             <div class="col-md-6">

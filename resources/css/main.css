@@ -7,35 +7,39 @@
   --nav-font: "Open Sans",  sans-serif;
 }
 
+/* Core Colors */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #314862; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #13447f; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #065cc2; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --background-color: #e6e7e2;     /* Soft off-white background */
+  --default-color: #1e2b3f;        /* Dark slate text */
+  --heading-color: #0b1a2a;        /* Deep navy headings */
+  --accent-color: #465f7c;         /* Steel blue accent */
+  --surface-color: #ffffff;        /* Cards / sections */
+  --contrast-color: #ffffff;       /* Text on dark backgrounds */
 }
 
+/* Navigation */
 :root {
-  --nav-color: #314862;  /* The default color of the main navmenu links */
-  --nav-hover-color: #065cc2; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #11427d; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #065cc2; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #acc4e0; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #ffffff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #1e2b3f;             /* Nav links */
+  --nav-hover-color: #465f7c;       /* Hover & active */
+  --nav-mobile-background-color: #0b1a2a;
+  --nav-dropdown-background-color: #1e2b3f;
+  --nav-dropdown-color: #cfd6df;
+  --nav-dropdown-hover-color: #ffffff;
 }
 
+/* Light Sections */
 .light-background {
-  --background-color: #f7faff;
+  --background-color: #f2f3ef;
   --surface-color: #ffffff;
 }
 
+/* Dark Sections */
 .dark-background {
-  --background-color: #065cc2;
-  --default-color: #ffffff;
+  --background-color: #0b1a2a;
+  --default-color: #e6e7e2;
   --heading-color: #ffffff;
-  --accent-color: #afcdf1;
-  --surface-color: #2973cc;
+  --accent-color: #7d93ad;
+  --surface-color: #1e2b3f;
   --contrast-color: #ffffff;
 }
 
@@ -152,6 +156,17 @@ h6 {
   margin: 0;
   font-weight: 700;
   color: var(--heading-color);
+}
+
+.header .btn.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  border: 2px solid var(--accent-color);
+}
+
+.header .btn.btn-primary:hover {
+  background-color: transparent;
+  color: var(--accent-color);
 }
 
 /*--------------------------------------------------------------
@@ -519,9 +534,9 @@ section,
   left: 0;
   right: 0;
   bottom: 0;
-  background: url("../assets/img/bg/abstract-bg-1.webp") no-repeat center center;
+  background: url("../assets/img/bg/25_afcas12.jpg") no-repeat center center;
   background-size: cover;
-  opacity: 0.08;
+  opacity: 0.58;
   z-index: 1;
 }
 
