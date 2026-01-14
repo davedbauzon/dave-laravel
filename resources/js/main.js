@@ -1,10 +1,15 @@
-/**
-* Template Name: Style
-* Template URL: https://bootstrapmade.com/style-bootstrap-portfolio-template/
-* Updated: Jul 02 2025 with Bootstrap v5.3.7
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
+import AOS from 'aos';
+import PureCounter from '@srexi/purecounterjs';
+import Typed from 'typed.js';
+import 'waypoints/lib/noframework.waypoints';
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.css';
+import imagesLoaded from 'imagesloaded';
+import Swiper, { Navigation, Pagination, Autoplay } from 'swiper';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import Isotope from 'isotope-layout';
 
 (function() {
   "use strict";
