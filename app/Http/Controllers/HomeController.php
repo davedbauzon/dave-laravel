@@ -37,7 +37,7 @@ class HomeController extends Controller
         $services = Service::take(6)->get();
         $categories = Category::all();
         $reviewers = Review::orderBy('id', 'desc')->get();
-        $portfolios = Portfolio::with('category')->orderBy('id', 'desc')->take(8)->get();
+        $portfolios = Portfolio::with('category')->orderBy('id', 'desc')->take(12)->get();
         $setting = Setting::first();
 
         return view('home', compact(
