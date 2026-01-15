@@ -5,6 +5,20 @@
     <title>{{ config('app.name', 'Dave Portfolio') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- SEO Meta -->
+    <meta name="description" content="Krayven Bauzon - Full Stack Developer and Designer. Explore my portfolio showcasing web development projects, skills, and creative solutions.">
+    <meta name="keywords" content="Krayven Bauzon, Web Developer, Full Stack Developer, Portfolio, Laravel, PHP, JavaScript, Frontend, Backend, Web Design">
+    <meta name="author" content="Krayven Bauzon">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Krayven Bauzon - Full Stack Developer Portfolio">
+    <meta property="og:description" content="Explore the portfolio of Krayven Bauzon, Full Stack Developer and Designer, showcasing web projects and technical skills.">
+    <meta property="og:image" content="{{ asset('img/web-preview.png') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="Krayven Bauzon Portfolio">
+
     <link rel="icon" href="{{ asset('img/kdb-favicon.png') }}">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -63,13 +77,32 @@
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">Style</strong> <span>All Rights Reserved</span></p>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">KDB</strong> <span>All Rights Reserved</span></p>
       </div>
       <div class="social-links d-flex justify-content-center">
-        <a href=""><i class="bi bi-twitter-x"></i></a>
-        <a href=""><i class="bi bi-facebook"></i></a>
-        <a href=""><i class="bi bi-instagram"></i></a>
-        <a href=""><i class="bi bi-linkedin"></i></a>
+        @if($setting?->fb_url)
+            <a href="{{ $setting->fb_url }}" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+            </a>
+        @endif
+
+        @if($setting?->linkedin_url)
+            <a href="{{ $setting->linkedin_url }}" target="_blank" rel="noopener">
+                <i class="bi bi-linkedin"></i>
+            </a>
+        @endif
+
+        @if($setting?->github_url)
+            <a href="{{ $setting->github_url }}" target="_blank" rel="noopener">
+                <i class="bi bi-github"></i>
+            </a>
+        @endif
+
+        @if($setting?->freelance_url && $setting->freelance_url !== '#li')
+            <a href="{{ $setting->freelance_url }}" target="_blank" rel="noopener">
+                <i class="bi bi-briefcase"></i>
+            </a>
+        @endif
       </div>
     </div>
 

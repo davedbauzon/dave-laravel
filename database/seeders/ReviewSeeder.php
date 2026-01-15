@@ -17,31 +17,31 @@ class ReviewSeeder extends Seeder
             [
                 'name' => 'Jomari Victoria',
                 'job' => 'Web Developer',
-                'description' => 'Jomari is a highly skilled web developer. He always delivers clean and efficient code. A great team player!',
+                'description' => 'I had the pleasure of collaborating with Dave. His coding skills are exceptional, and he consistently delivers clean, efficient solutions. A true professional and team player!',
                 'image' => '',
             ],
             [
                 'name' => 'John Tobias',
                 'job' => 'Web Developer',
-                'description' => 'John consistently goes above and beyond on projects. His expertise in web development is outstanding!',
+                'description' => 'Dave is one of the most reliable developers I have worked with. His attention to detail and problem-solving abilities make him stand out.',
                 'image' => '',
             ],
             [
                 'name' => 'Argel Soriano',
                 'job' => 'IT Manager',
-                'description' => 'Argel is an excellent IT manager. He has great leadership skills and a deep understanding of technology.',
+                'description' => 'Dave has a deep understanding of web technologies and approaches every task with professionalism and precision. Highly recommended!',
                 'image' => '',
             ],
             [
                 'name' => 'Byron Alfonso',
                 'job' => 'Project Manager',
-                'description' => 'Byron manages projects efficiently and ensures deadlines are always met. Truly professional!',
+                'description' => 'Working with Dave has been seamless. He delivers projects on time, communicates clearly, and ensures top-quality results.',
                 'image' => '',
             ],
             [
                 'name' => 'Carlo V',
                 'job' => 'Client',
-                'description' => 'Carlo is a wonderful client. He provides clear requirements and constructive feedback for every project.',
+                'description' => 'Dave turned our vision into reality with a stunning website. He is highly skilled, creative, and attentive to client needs.',
                 'image' => '',
             ],
         ];
